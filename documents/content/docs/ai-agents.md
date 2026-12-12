@@ -4,13 +4,15 @@
 
 ## Automatic setup
 
+Copy this prompt and paste it into your coding agent. It will set up the Kalm skill for the current project.
+
 ```text Setup prompt
-Set up the Kalm skill for this project. Download {{skill-url}} and identify the project skill directory for the agent I am using. Save it as kalm/SKILL.md there, keeping any existing project instructions intact. If you cannot install a skill, read {{agent-url}} and follow its Kalm workflow for this session. Tell me what you installed and how I can confirm it is active.
+Set up the Kalm {{site-version}} skill for this project. Download {{skill-url}} and identify the project skill directory for the agent I am using. Save it as kalm/SKILL.md there, keeping any existing project instructions intact. If you cannot install a skill, read {{agent-url}} and follow its Kalm workflow for this session. Tell me what you installed and how I can confirm it is active.
 ```
 
 ## Install in your project
 
-1. Download [SKILL.md](/skills/kalm/SKILL.md).
+1. Download [SKILL.md]({{skill-url}}){download}.
 2. Save it in your project's folder listed below.
 3. Open a new session in that project and ask: “Use the Kalm skill. Which Kalm version does this project use, and how should I check it?”
 
@@ -32,4 +34,4 @@ Read {{agent-url}} and follow the Kalm workflow for this conversation. Use the M
 
 ## Any assistant
 
-Attach the [Kalm agent guide](/agent.md) or paste its contents into the conversation. If the assistant cannot fetch links, also attach the Markdown references for your task.
+Attach the [Kalm agent guide]({{agent-url}}) or paste its contents into the conversation. If the assistant cannot fetch links, also attach the Markdown references for your task.

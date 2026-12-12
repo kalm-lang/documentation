@@ -12,6 +12,12 @@ Requires Node 22.12+. Package generation uses the pinned shared grammar package 
 
 The package is `@kalm-lang/documentation`, initially `0.1.0`, published to GitHub Packages. Configure `@kalm-lang:registry=https://npm.pkg.github.com` and package-read authentication before installing it.
 
+## Website Markdown variables
+
+Website content can use `{{base-url}}`, `{{site-version}}`, `{{skill-url}}`, `{{agent-url}}`, `{{docs-url}}`, `{{examples-url}}`, and `{{learn-url}}`. The website expands these in both rendered pages and generated raw `.md` files. `base-url` is configured by `KALM_BASE_URL`; other URLs derive from it unless individually overridden. `site-version` follows `KALM_SITE_VERSION`, which defaults to the website's pinned Kalm version. Set these values in the website's `.env` file to preview another host without editing the Markdown.
+
+Append `{download}` directly after a link to make its rendered HTML link request a download instead of opening the file, for example `[SKILL.md]({{base-url}}/skills/kalm/SKILL.md){download}`.
+
 ```js
 import { documents, assets, version } from '@kalm-lang/documentation';
 console.log(version, documents['content/docs/quick-start.md'].markdown);
