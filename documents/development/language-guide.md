@@ -7,7 +7,7 @@ The [Kalm 1.2.0 specification](https://github.com/kalm-lang/specification/blob/f
 Kalm has two ways to write a block. Braces make boundaries explicit; a colon introduces an indented suite that keeps the body uncluttered. Both styles support function and type bodies, control-flow branches, and other compound statements. Colon suites can be multiline or, for a simple statement, inline. Empty bodies are written `{}`.
 
 ```kalm
-pub fun greet(name: Text?) -> void:
+pub fun greet(name: Text?):
     fix display = name ?? "Guest"
     if display == "Guest":
         sayLine("Welcome!")
@@ -20,7 +20,7 @@ Keep related blocks at the same level in one style. In particular, use matching 
 Style is chosen independently at each nesting level. A function written with a colon suite may contain an `if`/`else` written with braces, as long as both branches use braces:
 
 ```kalm
-pub fun greet(name: Text?) -> void:
+pub fun greet(name: Text?):
     if name == null {
         sayLine("Welcome!")
     } else {

@@ -8,7 +8,7 @@
 
 ::::compare
 ```kalm {"style":"indentation"}
-pub fun main() -> void:
+pub fun main():
     with input = java.util.Scanner(System.in):
         if (input.hasNextLine()):
             sayLine(input.nextLine());
@@ -20,7 +20,7 @@ async fun count() -> int:
     ;
 ```
 ```kalm {"style":"braces"}
-pub fun main() -> void {
+pub fun main() {
     with input = java.util.Scanner(System.in) {
         if (input.hasNextLine()) {
             sayLine(input.nextLine());

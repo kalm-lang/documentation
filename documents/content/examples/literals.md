@@ -10,7 +10,7 @@ Write Boolean, numeric, character, and text values directly.
 
 ::::compare
 ```kalm Example.kalm {"style":"indentation"}
-pub fun main() -> void:
+pub fun main():
     fix enabled: boolean = true
     fix letter: char = 'K'
     fix count: long = 12L
@@ -18,7 +18,7 @@ pub fun main() -> void:
     sayLine(@"$letter: $count / $ratio / $enabled")
 ```
 ```kalm Example.kalm {"style":"braces"}
-pub fun main() -> void {
+pub fun main() {
     fix enabled: boolean = true
     fix letter: char = 'K'
     fix count: long = 12L

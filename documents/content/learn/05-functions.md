@@ -55,13 +55,13 @@ Replace App.kalm with its caller:
 ```kalm App.kalm {"style":"indentation"}
 space stats
 
-pub fun main() -> void:
+pub fun main():
     sayLine(@"${countWords("a quiet morning")} words")
 ```
 ```kalm App.kalm {"style":"braces"}
 space stats
 
-pub fun main() -> void {
+pub fun main() {
     sayLine(@"${countWords("a quiet morning")} words")
 }
 ```
@@ -131,7 +131,7 @@ fun countWords(text: Text) -> int:
 
     return words
 
-pub fun main() -> void:
+pub fun main():
     sayLine(@"${countWords("a quiet morning")} words")
 ```
 ```kalm App.kalm {"style":"braces"}
@@ -145,7 +145,7 @@ fun countWords(text: Text) -> int {
     return words
 }
 
-pub fun main() -> void {
+pub fun main() {
     sayLine(@"${countWords("a quiet morning")} words")
 }
 ```

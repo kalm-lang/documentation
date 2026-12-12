@@ -11,23 +11,23 @@ Use indentation or braces for blocks; # starts a comment.
 
 ::::compare {"presentation":"showcase","locks":{"style":true}}
 ```kalm Indentation {"style":"indentation","pane":"Indentation"}
-pub fun greeting() -> void:
+pub fun greeting():
 # A quiet hello.
     sayLine("Hello")
 ```
 ```kalms Indentation {"style":"indentation","pane":"Indentation"}
-fun greeting() -> void:
+fun greeting():
 # A quiet hello.
     sayLine("Hello")
 ```
 ```kalm Braces {"style":"braces","pane":"Braces"}
-pub fun greeting() -> void {
+pub fun greeting() {
     # The same hello.
     sayLine("Hello");
 }
 ```
 ```kalms Braces {"style":"braces","pane":"Braces"}
-fun greeting() -> void {
+fun greeting() {
     # The same hello.
     sayLine("Hello");
 }

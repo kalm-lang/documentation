@@ -10,14 +10,14 @@ Run deferred cleanup when the scope exits.
 
 ::::compare
 ```kalm Example.kalm {"style":"indentation"}
-pub fun work() -> void:
+pub fun work():
     defer:
         sayLine("finished")
 
     sayLine("working")
 ```
 ```kalm Example.kalm {"style":"braces"}
-pub fun work() -> void {
+pub fun work() {
     defer {
         sayLine("finished")
     }
@@ -25,14 +25,14 @@ pub fun work() -> void {
 }
 ```
 ```kalms Example.kalms {"style":"indentation"}
-fun work() -> void:
+fun work():
     defer:
         sayLine("finished")
 
     sayLine("working")
 ```
 ```kalms Example.kalms {"style":"braces"}
-fun work() -> void {
+fun work() {
     defer {
         sayLine("finished")
     }

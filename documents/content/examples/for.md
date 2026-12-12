@@ -10,13 +10,13 @@ Iterate over an array or Iterable; the loop binding is immutable.
 
 ::::compare
 ```kalm Example.kalm {"style":"indentation"}
-pub fun main() -> void:
+pub fun main():
     fix names: List<Text> = ["Mira", "Ari"]
     for name in names:
         sayLine(name)
 ```
 ```kalm Example.kalm {"style":"braces"}
-pub fun main() -> void {
+pub fun main() {
     fix names: List<Text> = ["Mira", "Ari"]
     for name in names {
         sayLine(name)

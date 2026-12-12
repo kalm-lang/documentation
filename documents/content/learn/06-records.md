@@ -74,7 +74,7 @@ Replace App.kalm:
 ```kalm App.kalm {"style":"indentation"}
 space stats
 
-pub fun main() -> void:
+pub fun main():
     fix lines: List<Text> = ["a quiet", "morning"]
     fix result = summarize(lines)
     sayLine(@"${result.lines()} lines / ${result.words()} words")
@@ -82,7 +82,7 @@ pub fun main() -> void:
 ```kalm App.kalm {"style":"braces"}
 space stats
 
-pub fun main() -> void {
+pub fun main() {
     fix lines: List<Text> = ["a quiet", "morning"]
     fix result = summarize(lines)
     sayLine(@"${result.lines()} lines / ${result.words()} words")
@@ -166,7 +166,7 @@ fun summarize(lines: List<Text>) -> Statistics:
 
     return Statistics(len(lines), words)
 
-pub fun main() -> void:
+pub fun main():
     fix lines: List<Text> = ["a quiet", "morning"]
     fix result = summarize(lines)
     sayLine(@"${result.lines()} lines / ${result.words()} words")
@@ -192,7 +192,7 @@ fun summarize(lines: List<Text>) -> Statistics {
     return Statistics(len(lines), words)
 }
 
-pub fun main() -> void {
+pub fun main() {
     fix lines: List<Text> = ["a quiet", "morning"]
     fix result = summarize(lines)
     sayLine(@"${result.lines()} lines / ${result.words()} words")

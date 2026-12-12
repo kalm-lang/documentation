@@ -98,7 +98,7 @@ space stats
 
 use java.nio.file.Path
 
-pub fun main(args: Array<Text>) -> void:
+pub fun main(args: Array<Text>):
     if len(args) != 1:
         sayLine("Usage: kalm run -- <file>")
         exit(2)
@@ -112,7 +112,7 @@ space stats
 
 use java.nio.file.Path
 
-pub fun main(args: Array<Text>) -> void {
+pub fun main(args: Array<Text>) {
     if len(args) != 1 {
         sayLine("Usage: kalm run -- <file>")
         exit(2)
@@ -231,7 +231,7 @@ fun readLines(path: Path) -> List<Text>:
 
     return lines
 
-pub fun main(args: Array<Text>) -> void:
+pub fun main(args: Array<Text>):
     if len(args) != 1:
         sayLine("Usage: kalm run -- <file>")
         exit(2)
@@ -287,7 +287,7 @@ fun readLines(path: Path) -> List<Text> {
     return lines
 }
 
-pub fun main(args: Array<Text>) -> void {
+pub fun main(args: Array<Text>) {
     if len(args) != 1 {
         sayLine("Usage: kalm run -- <file>")
         exit(2)

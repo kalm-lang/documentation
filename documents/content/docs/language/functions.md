@@ -10,7 +10,7 @@
 
 Parameters and public value results have explicit types. Use an expression body for a
 single result, or a block with `return` for several steps. Omitted block results mean no result;
-prefer `-> void` when writing that intent explicitly. `-> Unit` remains supported. Nullable
+write `-> void` when making that contract explicit adds clarity. `-> Unit` remains supported. Nullable
 value results still require an explicit return on every completing path.
 
 Concrete named functions, methods, and constructors support trailing parameter defaults, such as
@@ -89,7 +89,7 @@ public final class Example {
 ```
 ::::
 
-A block without a result arrow returns `Unit`. Parameters are immutable.
+A block without a result arrow has no value result. Parameters are immutable.
 Default arguments, named arguments, and Kalm overload declarations are deferred.
 
 ## Loops
@@ -100,24 +100,24 @@ Default arguments, named arguments, and Kalm overload declarations are deferred.
 
 ::::compare
 ```kalm {"style":"indentation"}
-pub fun printNumbers() -> void:
+pub fun printNumbers():
     for value in range(3):
         sayLine(value)
 ```
 ```kalm {"style":"braces"}
-pub fun printNumbers() -> void {
+pub fun printNumbers() {
     for value in range(3) {
         sayLine(value)
     }
 }
 ```
 ```kalms Example.kalms {"style":"indentation"}
-fun printNumbers() -> void:
+fun printNumbers():
     for value in range(3):
         sayLine(value)
 ```
 ```kalms Example.kalms {"style":"braces"}
-fun printNumbers() -> void {
+fun printNumbers() {
     for value in range(3) {
         sayLine(value)
     }

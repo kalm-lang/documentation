@@ -10,13 +10,13 @@ Use a mutable binding when its value changes.
 
 ::::compare
 ```kalm Example.kalm {"style":"indentation"}
-pub fun main() -> void:
+pub fun main():
     var score = 3
     score += 1
     sayLine(score)
 ```
 ```kalm Example.kalm {"style":"braces"}
-pub fun main() -> void {
+pub fun main() {
     var score = 3
     score += 1
     sayLine(score)
