@@ -2,35 +2,70 @@
 {"title":"Kotlin","order":17.2,"navSection":"Coming from another language"}
 ---
 
-Nullable types and expression bodies will feel familiar. Kalm’s public signatures use `Text` for strings and `->` before the result type.
+Kalm has counterparts for several Kotlin patterns, from default arguments to forwarding an interface.
 
-## Nullable values
+## Provide a default argument
 
-Keep `?.` for safe member access. Use `??` where Kotlin uses `?:`.
+Leaving out `prefix` uses its default. The Kalm function can also be called from Java through a generated overload.
 
 ::::compare {"presentation":"showcase","locks":{"dialect":true}}
-```kotlin Kotlin
-fun length(name: String?): Int =
-    name?.length ?: 0
+```kotlin Kotlin {"pane":"Kotlin"}
+fun label(id: Int, prefix: String = "Item"): String =
+    "$prefix $id"
 ```
-```kalm Kalm
-pub fun length(name: Text?) -> int =
-    name?.length() ?? 0
+```kalm Example.kalm {"pane":"Kalm"}
+pub fun label(id: int, prefix: Text = "Item") -> Text =
+    @"$prefix $id"
 ```
 ::::
 
-## Default arguments
+## Return a value from a branch
 
-Trailing parameters can have defaults. The caller can omit the argument in both languages.
+Kalm’s `match` is an expression like `when`. Use `case _` for the fallback.
 
 ::::compare {"presentation":"showcase","locks":{"dialect":true}}
-```kotlin Kotlin
-fun greet(name: String = "Guest"): String =
-    "Hello, $name"
+```kotlin Kotlin {"pane":"Kotlin"}
+fun size(count: Int): String = when (count) {
+    0 -> "empty"
+    1 -> "single"
+    else -> "multiple"
+}
 ```
-```kalm Kalm
-pub fun greet(name: Text = "Guest") -> Text =
-    @"Hello, $name"
+```kalm Example.kalm {"pane":"Kalm"}
+pub fun size(count: int) -> Text = match count {
+    case 0 => "empty"
+    case 1 => "single"
+    case _ => "multiple"
+}
+```
+::::
+
+## Delegate an interface
+
+Kotlin puts `by` in the class header. Kalm uses `forward` in the body to send calls to a field.
+
+::::compare {"presentation":"showcase","locks":{"dialect":true}}
+```kotlin Kotlin {"pane":"Kotlin"}
+interface Sink {
+    fun send(message: String)
+}
+
+class Relay(private val target: Sink) : Sink by target
+```
+```kalm Example.kalm {"pane":"Kalm"}
+contract Sink {
+    fun send(message: Text)
+}
+
+class Relay implements Sink {
+    private fix target: Sink
+
+    init(target: Sink) {
+        self.target = target
+    }
+
+    forward Sink to target
+}
 ```
 ::::
 

@@ -2,45 +2,71 @@
 {"title":"Java","order":17.1,"navSection":"Coming from another language"}
 ---
 
-You can call Java libraries directly from Kalm. Top-level functions give you a place for behavior that would otherwise live in a utility class.
+Reuse the Java APIs you already know. These examples show what changes at the call site, at a resource boundary, and when you expose Kalm code to Java.
 
-## Static methods
+## Call an existing Java API
 
-Put a function at the top level and use `pub` to expose it. `Text` maps to Java’s `String`.
-
-::::compare {"presentation":"showcase","locks":{"dialect":true}}
-```java Greeting.java {"pane":"Java"}
-public final class Greeting {
-    public static String greet(String name) {
-        return "Hello, " + name;
-    }
-}
-```
-```kalm Kalm
-pub fun greet(name: Text) -> Text =
-    @"Hello, $name"
-```
-::::
-
-## Java libraries
-
-Replace `import` with `use`. The type and method names stay the same.
+`use` brings `LocalDate` into scope. The Java class and its methods are the same in both examples.
 
 ::::compare {"presentation":"showcase","locks":{"dialect":true}}
 ```java CalendarYear.java {"pane":"Java"}
 import java.time.LocalDate;
 
-public final class CalendarYear {
-    public static int year() {
+class CalendarYear {
+    static int year() {
         return LocalDate.now().getYear();
     }
 }
 ```
-```kalm Kalm
+```kalm Example.kalm {"pane":"Kalm"}
 use java.time.LocalDate
 
 pub fun year() -> int =
     LocalDate.now().getYear()
+```
+::::
+
+## Close a resource automatically
+
+Kalm’s `with` closes an `AutoCloseable` when the block exits, like Java’s try-with-resources.
+
+::::compare {"presentation":"showcase","locks":{"dialect":true}}
+```java FirstNumber.java {"pane":"Java"}
+import java.util.Scanner;
+
+class FirstNumber {
+    static int firstNumber() {
+        try (var input = new Scanner("42 17")) {
+            return input.nextInt();
+        }
+    }
+}
+```
+```kalm Example.kalm {"pane":"Kalm"}
+use java.util.Scanner
+
+pub fun firstNumber() -> int {
+    with input = Scanner("42 17") {
+        return input.nextInt()
+    }
+}
+```
+::::
+
+## Expose an interface
+
+A Kalm `contract` becomes a JVM interface. Java callers can use `Formatter.format` as they would with the Java declaration.
+
+::::compare {"presentation":"showcase","locks":{"dialect":true}}
+```java Formatter.java {"pane":"Java"}
+public interface Formatter {
+    String format(String value);
+}
+```
+```kalm Formatter.kalm {"pane":"Kalm"}
+pub contract Formatter {
+    fun format(value: Text) -> Text
+}
 ```
 ::::
 

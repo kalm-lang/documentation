@@ -4,8 +4,8 @@
 
 Pick the language you know and compare familiar patterns with their Kalm equivalents.
 
-- [**Java** Static methods and JVM libraries](./from-another-language/java.md)
-- [**Kotlin** Nullable values and default arguments](./from-another-language/kotlin.md)
-- [**Python** Indentation and typed functions](./from-another-language/python.md)
-- [**TypeScript** Immutable bindings and nullable values](./from-another-language/typescript.md)
-- [**C#** Records and nullable references](./from-another-language/csharp.md)
+- [**Java** JVM libraries, resource cleanup, and interfaces](./from-another-language/java.md)
+- [**Kotlin** Default arguments, matching, and delegation](./from-another-language/kotlin.md)
+- [**Python** Scripts, typed loops, and native tests](./from-another-language/python.md)
+- [**TypeScript** Type narrowing, contracts, and bindings](./from-another-language/typescript.md)
+- [**C#** Properties, records, and extension methods](./from-another-language/csharp.md)
