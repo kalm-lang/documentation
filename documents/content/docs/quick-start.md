@@ -174,7 +174,7 @@ Hello, Kalm!
 
 ## Keep going
 
-Follow [Learn Kalm](/learn/) to build a small text-statistics CLI.
+Follow the [learning path](/learn/path/) to build a small text-statistics CLI.
 Browse the [language guide](/docs/language/) for explanations or
 [Examples](/examples/) for a small piece of syntax.
 

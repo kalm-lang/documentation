@@ -67,4 +67,4 @@ test "free shipping starts at 50":
 ```
 ::::
 
-Continue with [Learning path](/learn/) or compare [another language](/docs/from-another-language/).
+Continue with the [learning path](/learn/path/) or compare [another language](/docs/from-another-language/).
