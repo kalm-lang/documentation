@@ -10,7 +10,7 @@ npm pack
 
 Requires Node 22.12+. Package generation uses the pinned shared grammar package as a development dependency. `generated/` contains the ignored package API and individual document modules. Markdown remains the source of truth; builds retain it unchanged.
 
-The package is `@kalm-lang/documentation`, initially `0.1.0`, published to GitHub Packages. Configure `@kalm-lang:registry=https://npm.pkg.github.com` and package-read authentication before installing it.
+The package is `@kalm-lang/documentation`, published to GitHub Packages. Configure `@kalm-lang:registry=https://npm.pkg.github.com` and package-read authentication before installing it. GitHub Actions uses its built-in token; the documentation repository must have read access to the shared highlighting package.
 
 ## Website Markdown variables
 
