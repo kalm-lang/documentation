@@ -35,7 +35,7 @@ Keep I/O separate from counting so your tests can use small in-memory inputs.
 - Explore [async functions](/examples/async/) and [resource cleanup](/examples/with/).
 - Add [Maven](/docs/maven/) or [Gradle](/docs/gradle/) to your project.
 
-[Return to the learning path](/learn/).
+[Return to the learning path](/learn/path/) or [try a quiz](/learn/quizzes/).
 
 ::::::
 
@@ -52,5 +52,5 @@ Switch the navbar to Kalm to follow the project path, publish reusable APIs, acc
 
 - Read the [Handbook](/docs/language/).
 - Explore [async functions](/examples/async/) and [resource cleanup](/examples/with/).
-- [Return to the learning path](/learn/).
+- [Return to the learning path](/learn/path/) or [try a quiz](/learn/quizzes/).
 ::::::

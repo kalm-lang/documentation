@@ -10,7 +10,13 @@ npm pack
 
 Requires Node 22.12+. Package generation uses the pinned shared grammar package as a development dependency. `generated/` contains the ignored package API and individual document modules. Markdown remains the source of truth; builds retain it unchanged.
 
-The package is `@kalm-lang/documentation`, initially `0.1.0`, published to GitHub Packages. Configure `@kalm-lang:registry=https://npm.pkg.github.com` and package-read authentication before installing it.
+The package is `@kalm-lang/documentation`, published to GitHub Packages. Configure `@kalm-lang:registry=https://npm.pkg.github.com` and package-read authentication before installing it. GitHub Actions uses its built-in token; the documentation repository must have read access to the shared highlighting package.
+
+## Website Markdown variables
+
+Website content can use `{{base-url}}`, `{{site-version}}`, `{{skill-url}}`, `{{agent-url}}`, `{{docs-url}}`, `{{examples-url}}`, and `{{learn-url}}`. The website expands these in both rendered pages and generated raw `.md` files. `base-url` is configured by `KALM_BASE_URL`; other URLs derive from it unless individually overridden. `site-version` follows `KALM_SITE_VERSION`, which defaults to the website's pinned Kalm version. Set these values in the website's `.env` file to preview another host without editing the Markdown.
+
+Append `{download}` directly after a link to make its rendered HTML link request a download instead of opening the file, for example `[SKILL.md]({{base-url}}/skills/kalm/SKILL.md){download}`.
 
 ```js
 import { documents, assets, version } from '@kalm-lang/documentation';
@@ -33,3 +39,19 @@ Handbook articles, examples, and lessons author equivalent Kalm, Kalm Script, an
 Source fences support authored `style`, `os`, `shell`, and fixed `pane` metadata after their filename. Groups declare `presentation: "adaptive" | "showcase"` and independent `locks` for dialect, style, OS, and shell. Intentional syntax demonstrations retain labeled panes while unlocked properties follow reader preferences. Historical specifications retain their original presentation.
 
 Keep four-space indentation and multiline bodies. Format Kalm with its existing formatter and Java with Prettier's Java plugin. Standalone Java 25 examples use compact `void main()` programs; packaged sources and reusable classes keep explicit declarations. Each displayed variant must compile directly; verification never supplies hidden wrapper classes. Package declarations and filenames must match their Kalm counterparts.
+
+## Author a quiz
+
+Add a Markdown file under `documents/content/learn/quizzes/` or append to an existing file's `questions` array. For a new topic, set `title`, `description`, `order`, `group` and `navSection` (both `"Quizzes"`), and choose `"Beginner"`, `"Intermediate"`, or `"Advanced"` for `difficulty`. The filename becomes the page URL, and the topic appears in the quiz library automatically. Use the Markdown body for links to relevant guides.
+
+Every question has a `kind`, `prompt`, `answer`, and `explanation`. An optional `code` string shows a highlighted Kalm snippet. Choice questions use zero-based indexes into `options`. Text questions accept any listed answer and ignore leading, trailing, and repeated whitespace. Matching is case sensitive.
+
+```json
+[
+  {"kind":"single","prompt":"Which keyword declares a reassignable binding?","options":["fix","var"],"answer":[1],"explanation":"var allows reassignment."},
+  {"kind":"multiple","prompt":"Which types can be generic arguments?","options":["Int","int","Text"],"answer":[0,2],"explanation":"Generic arguments use reference types."},
+  {"kind":"text","prompt":"Which two tokens introduce a public function?","answer":["pub fun"],"explanation":"pub sets visibility and fun declares the function."}
+]
+```
+
+Rebuild the documentation package and the website to check the result. The site build validates question data. Editing a question resets that quiz's existing session progress so old answers cannot be scored against the revised questions.

@@ -85,11 +85,11 @@ Create a folder for your experiments, then save `App.kalms` directly inside it:
 
 ::::compare
 ```kalm App.kalm {"style":"indentation"}
-pub fun main() -> Unit:
+pub fun main():
     sayLine("Hello, Kalm!")
 ```
 ```kalm App.kalm {"style":"braces"}
-pub fun main() -> Unit {
+pub fun main() {
     sayLine("Hello, Kalm!")
 }
 ```
@@ -174,7 +174,7 @@ Hello, Kalm!
 
 ## Keep going
 
-Follow [Learn Kalm](/learn/) to build a small text-statistics CLI.
+Follow the [learning path](/learn/path/) to build a small text-statistics CLI.
 Browse the [language guide](/docs/language/) for explanations or
 [Examples](/examples/) for a small piece of syntax.
 

@@ -3,7 +3,7 @@
   "title": "Cleanup belongs to the scope.",
   "order": 4,
   "icon": "layers",
-  "description": "Use with to close Java resources automatically, and defer to run cleanup when a scope exits—even on an early return.",
+  "description": "Use with to close Java resources automatically, and defer to run cleanup when a scope exits, even on an early return.",
   "doc": "/docs/language/resources/"
 }
 ---
